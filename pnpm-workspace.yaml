@@ -1,0 +1,11 @@
+minimumReleaseAge: 4320
+saveExact: true
+strictDepBuilds: true
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 10080
+minimumReleaseAgeExclude:
+  - "@shun-shobon/*"
+allowBuilds:
+  "esbuild@0.28.2": true
+  "workerd@1.20261201.1": true
+  core-js-pure: false

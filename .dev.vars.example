@@ -1,0 +1,4 @@
+TEAM_DOMAIN=https://<team>.cloudflareaccess.com
+POLICY_AUD=<application-audience-tag>
+DISCORD_BOT_TOKEN=<discord-bot-token>
+DISCORD_CHANNEL_ID=<times-channel-id>

@@ -1,0 +1,41 @@
+{
+	"name": "discord-times-mcp",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Read-only Remote MCP server for a single Discord times channel, hosted on Cloudflare Workers behind Cloudflare Access.",
+	"license": "MIT",
+	"author": "Luna",
+	"type": "module",
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
+		"knip": "knip",
+		"lint": "pnpm run types && oxlint",
+		"lint:fix": "pnpm run types && oxlint --fix",
+		"test": "vitest run",
+		"typecheck": "pnpm run types && tsc --noEmit",
+		"types": "wrangler types --include-env=false"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/server": "2.0.0",
+		"agents": "0.28.0",
+		"jose": "6.3.0",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-plugin": "1.10.3",
+		"@shun-shobon/oxfmt-config": "7.1.2",
+		"@shun-shobon/oxlint-config": "7.1.2",
+		"@tsconfig/strictest": "2.0.9",
+		"knip": "6.52.0",
+		"oxfmt": "0.81.0",
+		"oxlint": "1.96.0",
+		"oxlint-tsgolint": "7.0.2009",
+		"typescript": "7.0.2",
+		"vitest": "5.1.2",
+		"wrangler": "4.171.0"
+	},
+	"packageManager": "pnpm@12.28.0"
+}

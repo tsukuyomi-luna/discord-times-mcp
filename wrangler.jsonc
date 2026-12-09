@@ -1,0 +1,11 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "discord-times-mcp",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"workers_dev": true,
+	"preview_urls": false,
+	// TEAM_DOMAIN・POLICY_AUD・DISCORD_CHANNEL_ID は利用者ごとの値なので Cloudflare のダッシュボードで設定し、deploy で消さない
+	"keep_vars": true,
+}
