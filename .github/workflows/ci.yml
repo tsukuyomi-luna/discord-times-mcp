@@ -1,0 +1,148 @@
+# This workflow is managed by gh actions-lock.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  format:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup | Development environment
+        uses: $/.github/actions/setup
+
+      - name: Run | Format check
+        run: pnpm run format:check
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup | Development environment
+        uses: $/.github/actions/setup
+
+      - name: Run | Lint
+        run: pnpm run lint --deny-warnings
+
+  knip:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup | Development environment
+        uses: $/.github/actions/setup
+
+      - name: Run | knip
+        run: pnpm run knip
+
+  typecheck:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup | Development environment
+        uses: $/.github/actions/setup
+
+      - name: Run | Typecheck
+        run: pnpm run typecheck
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup | Development environment
+        uses: $/.github/actions/setup
+
+      - name: Run | Test
+        run: pnpm run test
+
+  build:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup | Development environment
+        uses: $/.github/actions/setup
+
+      - name: Build | Worker bundle (dry run)
+        run: pnpm exec wrangler deploy --dry-run --outdir dist
+
+  jactionlint:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup | Development environment
+        uses: $/.github/actions/setup
+
+      - name: Run | jactionlint
+        run: jactionlint
+
+  zizmor:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup | Development environment
+        uses: $/.github/actions/setup
+
+      - name: Run | zizmor
+        run: zizmor --format=github .
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  status-check:
+    needs: [format, lint, knip, typecheck, test, build, jactionlint, zizmor]
+    if: ${{ always() }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Verify | All CI jobs succeeded
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: jq -e 'all(.[]; . == "success")' <<< "$RESULTS"
